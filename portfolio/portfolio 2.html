@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Oumaima</title>
+
+<style>
+:root{
+    --main:#6c63ff;
+    --dark:#1f1f2e;
+    --light:#f5f6fa;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:var(--light);
+    color:#333;
+}
+
+/* ===== HERO ===== */
+.hero{
+    min-height:100vh;
+    background:linear-gradient(135deg,#1f1f2e,#2d2b55);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:60px 10%;
+    color:white;
+    flex-wrap:wrap;
+}
+
+.hero-text{
+    max-width:520px;
+}
+
+.hero-text h1{
+    font-size:3rem;
+}
+
+.hero-text span{
+    color:var(--main);
+}
+
+.hero-text p{
+    margin:15px 0;
+    font-size:1.2rem;
+}
+
+.hero-text a{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 32px;
+    background:var(--main);
+    color:white;
+    border-radius:30px;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.hero-text a:hover{
+    background:white;
+    color:var(--main);
+}
+
+/* ===== IMAGE ===== */
+.hero-img img{
+    width:280px;
+    height:280px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid var(--main);
+    box-shadow:0 25px 50px rgba(0,0,0,.45);
+    transition:.4s ease;
+}
+
+.hero-img img:hover{
+    transform:scale(1.05);
+    box-shadow:0 30px 60px rgba(108,99,255,.6);
+}
+
+/* ===== NAV ===== */
+nav{
+    position:sticky;
+    top:0;
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+    z-index:10;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    justify-content:center;
+}
+
+nav li{
+    margin:15px 20px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:var(--main);
+}
+
+/* ===== SECTIONS (background image) ===== */
+section{
+    padding:80px 10%;
+    background: 
+      linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+      url("https://media.istockphoto.com/id/1452775956/vector/tech-background-big-data-concept-with-triangles-dark-modern-wallpaper-abstract-futuristic.jpg?s=612x612&w=0&k=20&c=tF_UYAdvZvNqytkzd6kY3SSQvHgjkvRMKDkBVAKg3q0=");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color:white;
+    border-radius:15px;
+    margin-bottom:50px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:2.2rem;
+    color:white;
+}
+
+/* ===== ABOUT ===== */
+.about{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    line-height:1.9;
+}
+
+/* ===== SKILLS ===== */
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:25px;
+}
+
+.skill{
+    background:rgba(255,255,255,0.1);
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.skill:hover{
+    transform:translateY(-10px);
+}
+
+/* ===== PROJECTS ===== */
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.project{
+    background:rgba(255,255,255,0.1);
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.project:hover{
+    transform:scale(1.02);
+}
+
+.project a{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 18px;
+    background:var(--main);
+    color:white;
+    border-radius:20px;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+}
+
+.project a:hover{
+    background:#1f1f2e;
+}
+
+/* ===== CONTACT ===== */
+.contact{
+    text-align:center;
+}
+
+.contact a{
+    display:inline-block;
+    margin:10px;
+    padding:14px 35px;
+    border-radius:30px;
+    background:var(--main);
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.contact a:hover{
+    background:var(--dark);
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:var(--dark);
+    color:#aaa;
+    text-align:center;
+    padding:20px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    .hero{
+        flex-direction:column;
+        text-align:center;
+        padding:40px 5%;
+    }
+
+    .hero-img img{
+        width:220px;
+        height:220px;
+        margin-top:40px;
+    }
+
+    header h1{
+        font-size:2.3rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="hero-text">
+        <h1>Hi,<span> i'm Oumaima</span></h1>
+        <p>Étudiante en Cybersécurité | Future Analyste</p>
+        <a href="cv/mon cv.pdf" download>Télécharger mon CV</a>
+    </div>
+
+    <div class="hero-img">
+        <img src="images/profile.jpg" alt="Photo de profil">
+    </div>
+</header>
+
+<!-- NAV -->
+<nav>
+<ul>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>À propos de moi</h2>
+<p class="about">
+Bonjour !
+Je m'appelle Oumaima Badou et je suis étudiante en Cybersécurité.
+Je suis passionnée par la protection des systèmes informatiques et l'analyse des vulnérabilités.
+Actuellement, je poursuis mes études dans ce domaine et je m'intéresse particulièrement à l'analyse des menaces et à la sécurité des réseaux.
+
+J'ai réalisé plusieurs projets pratiques, notamment la création de pages web interactives et de formulaires dynamiques, afin de renforcer mes compétences techniques.
+Je maîtrise également des outils comme Linux, Git & GitHub, et je continue à me former pour devenir une analyste en cybersécurité compétente et polyvalente.
+
+Mon objectif est de contribuer à la protection des systèmes informatiques et d'appliquer mes connaissances pour résoudre des problèmes réels de cybersécurité.
+Je suis motivée, curieuse et toujours prête à relever de nouveaux défis.
+
+Merci de prendre le temps de découvrir mon profil !
+</p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<h2>Compétences</h2>
+<div class="skills">
+    <div class="skill">Cybersécurité</div>
+    <div class="skill">Analyse des vulnérabilités</div>
+    <div class="skill">Programmation</div>
+    <div class="skill">Linux</div>
+    <div class="skill">Git & GitHub</div>
+    <div class="skill">Wireshark</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<h2>Projets Réels</h2>
+<div class="projects">
+
+    <div class="project">
+        <h3>Projet 1: Voyage</h3>
+       
+        <a href="projects/projet1/voyage.html" target="_blank">Voir le projet</a>
+    </div>
+
+    <div class="project">
+        <h3>Projet 2: Formulaire</h3>
+       
+        <a href="projects/projet2/formulaire.html" target="_blank">Voir le projet</a>
+    </div>
+
+    <div class="project">
+        <h3>Projet 3: Voyage au Maroc</h3>
+        
+        <a href="projects/projet3/voyage au maroc.html" target="_blank">Voir le projet</a>
+    </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact">
+      <!-- Email -->
+      <a href="mailto:badououmaima015@gmail.com">Email</a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/Oumaima229" target="_blank">GitHub</a>
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/oumaima-badou-054064339/" target="_blank">LinkedIn</a>
+  </div>
+</section>
+
+
+
+<footer>
+© 2026 • Portfolio Oumaima
+</footer>
+
+</body>
+</html>
